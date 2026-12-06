@@ -533,7 +533,7 @@ describe('readable stream', function() {
     await delay(1);
     assert.strictEqual(tester.push('hello'), false);
     assert.strictEqual(tester._monitorState.streamBuffering, false);
-    tester.read();
+    tester.read(tester.readableLength);
     await delay(1);
     assert.strictEqual(tester.push('hello'), true);
     assert.strictEqual(tester._monitorState.streamBuffering, true);
